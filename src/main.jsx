@@ -50,10 +50,25 @@ function App() {
   </section>;
 }
 
+function fitToViewport(element) {
+  function measure() {
+    const viewportWidth = document.documentElement.clientWidth;
+    const { left } = element.getBoundingClientRect();
+    element.style.setProperty('--ncx-viewport-width', `${viewportWidth}px`);
+    element.style.setProperty('--ncx-viewport-offset', `${-left}px`);
+  }
+  measure();
+  const observer = new ResizeObserver(measure);
+  observer.observe(document.documentElement);
+  observer.observe(element);
+  window.addEventListener('resize', measure);
+}
+
 function mount() {
   document.querySelectorAll('[data-ncx-app-test]').forEach(element => {
     if (element.dataset.ncxMounted) return;
     element.dataset.ncxMounted = 'true';
+    if (element.hasAttribute('data-ncx-full-width')) fitToViewport(element);
     createRoot(element).render(<App />);
   });
 }

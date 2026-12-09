@@ -32,6 +32,8 @@ check(count($scripts) === 1 && count($styles) === 1, 'Shortcode page loads asset
 $first = ncx_at_shortcode();
 $second = ncx_at_shortcode();
 check(strpos($first, 'data-ncx-app-test') !== false && strpos($second, 'data-ncx-app-test') !== false, 'Multiple mounts render');
+check(strpos($first, 'data-ncx-full-width') === false, 'Normal shortcodes stay in the theme container');
+check(strpos(ncx_at_shortcode(array('full_width' => 'true')), 'data-ncx-full-width') !== false, 'Full width is available per shortcode');
 check(count($scripts) === 1 && count($styles) === 1, 'Assets deduplicated by handle');
 check($scripts['ncx-at-app'][2] === true, 'Classic bundle loads in footer');
 check(strpos($scripts['ncx-at-app'][1], substr(hash_file('sha256', dirname(__DIR__) . '/dist/app.js'), 0, 12)) !== false, 'JS cache key matches content');

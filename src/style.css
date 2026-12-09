@@ -8,6 +8,7 @@
 .ncx-at-root .ncx-app[data-theme="dark"] { --ncx-bg: #151b24; --ncx-surface: #1e2733; --ncx-text: #edf2f7; --ncx-muted: #acb9c8; --ncx-line: #3e4c5e; --ncx-accent: #9db9ff; --ncx-on-accent: #16234b; --ncx-soft: #283b60; --ncx-good: #8cdbb5; color-scheme: dark; }
 .ncx-at-root *, .ncx-at-root *::before, .ncx-at-root *::after { box-sizing: border-box; }
 .ncx-at-root .ncx-app { background: var(--ncx-bg); color: var(--ncx-text); padding: var(--ncx-s6); border: 1px solid var(--ncx-line); border-radius: var(--ncx-radius); font-family: var(--ncx-font); font-size: var(--ncx-body); line-height: 1.6; }
+.ncx-at-root[data-ncx-full-width] .ncx-app { position: relative; left: var(--ncx-viewport-offset, 0); width: var(--ncx-viewport-width, 100%); border-inline: 0; border-radius: 0; }
 .ncx-at-root :where(h2,h3,h4,p,ul,dl,dd) { all: unset; display: block; margin: 0; padding: 0; color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
 .ncx-at-root button { all: unset; box-sizing: border-box; font: inherit; color: inherit; cursor: pointer; text-align: center; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
 .ncx-at-root button::before, .ncx-at-root button::after { content: none; }
