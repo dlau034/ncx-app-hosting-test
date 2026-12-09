@@ -2,7 +2,7 @@
 /**
  * Plugin Name: NCX App Hosting Test
  * Description: Authenticated, dummy-content React demonstration hosted entirely by WordPress. Shortcode: [ncx_app_test].
- * Version: 1.1.0
+ * Version: 1.0.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('NCX_AT_VERSION', '1.1.0');
+define('NCX_AT_VERSION', '1.0.0');
 
 function ncx_at_enqueue_assets() {
     if (!is_user_logged_in()) {
